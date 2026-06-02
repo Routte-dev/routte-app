@@ -29,6 +29,23 @@ Open in Xcode:
 open ios/Runner.xcworkspace
 ```
 
+## Supabase Project
+
+This app is configured for:
+
+```text
+SUPABASE_URL=https://hykhcatdsydtdhtgwrrb.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_BQ8-Q8MtMbZuQjTcwgKsaA_m9augZ5-
+```
+
+You can override these values without editing source code:
+
+```sh
+flutter run \
+  --dart-define=SUPABASE_URL=https://hykhcatdsydtdhtgwrrb.supabase.co \
+  --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_BQ8-Q8MtMbZuQjTcwgKsaA_m9augZ5-
+```
+
 ## Auth Setup
 
 ROUTTE uses Supabase Auth. Configure these values in Supabase before testing OAuth:
@@ -40,6 +57,16 @@ ROUTTE uses Supabase Auth. Configure these values in Supabase before testing OAu
 - Enable Apple provider for iOS
 
 The iOS project already includes the custom URL scheme `routte` in `ios/Runner/Info.plist`.
+
+For Google and Apple OAuth, also add `routte://login-callback` to the allowed redirect URLs in each provider setup where required.
+
+Supabase CLI is optional for this Flutter app. If you use it for database migrations, run:
+
+```sh
+supabase login
+supabase init
+supabase link --project-ref hykhcatdsydtdhtgwrrb
+```
 
 ## Google Maps
 
