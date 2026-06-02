@@ -32,7 +32,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           kicker: 'You - taste, saves, travel memory',
           action: IconButton(
             tooltip: 'Notifications',
-            onPressed: () {},
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('No new notifications')),
+              );
+            },
             icon: const Icon(Icons.notifications_none),
           ),
         ),
@@ -86,7 +90,7 @@ class _ProfileHero extends StatelessWidget {
     return Container(
       height: 168,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(8),
         boxShadow: const [
           BoxShadow(
             color: Color(0x99000000),
@@ -164,7 +168,7 @@ class _Metric extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppTheme.surface.withValues(alpha: .76),
           border: Border.all(color: AppTheme.line),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(8),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -245,7 +249,7 @@ class _SegmentedTabs extends StatelessWidget {
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
         color: AppTheme.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.line),
       ),
       child: Row(
@@ -285,7 +289,7 @@ class _TabButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(8),
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 220),
@@ -296,7 +300,7 @@ class _TabButton extends StatelessWidget {
                     colors: [AppTheme.coral, AppTheme.coralGlow],
                   )
                 : null,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(8),
           ),
           child: Text(
             '$label  $count',
@@ -336,7 +340,7 @@ class _SavedRoutes extends StatelessWidget {
             margin: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
               color: AppTheme.surface,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(8),
               border: Border.all(color: AppTheme.line),
             ),
             child: ListTile(
@@ -394,7 +398,7 @@ class _PickedPlaces extends StatelessWidget {
         return Container(
           decoration: BoxDecoration(
             color: AppTheme.surface,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(8),
             border: Border.all(color: AppTheme.line),
           ),
           clipBehavior: Clip.antiAlias,
@@ -444,7 +448,7 @@ class _AccountPanel extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppTheme.surface.withValues(alpha: .7),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.line),
       ),
       child: Column(
@@ -500,7 +504,7 @@ class _EmptyState extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTheme.surface2,
         border: Border.all(color: AppTheme.line),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
         children: [

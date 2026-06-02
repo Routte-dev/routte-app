@@ -68,7 +68,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 value: (_step + 1) / 2,
                 backgroundColor: AppTheme.line,
                 color: AppTheme.coral,
-                borderRadius: BorderRadius.circular(99),
+                borderRadius: BorderRadius.circular(8),
               ),
               const SizedBox(height: 28),
               Text(
@@ -157,12 +157,12 @@ class _ChoiceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(8),
       onTap: onTap,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: selected ? AppTheme.coralSoft : AppTheme.surface,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(8),
           border: Border.all(color: selected ? AppTheme.coral : AppTheme.line),
           boxShadow: const [
             BoxShadow(

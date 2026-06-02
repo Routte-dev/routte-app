@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/asset_resolver.dart';
+import '../../core/utils/google_maps_launcher.dart';
 import '../active_trip/active_trip_screen.dart';
 import '../routes/application/route_controller.dart';
 import '../routes/domain/route_models.dart';
@@ -38,6 +39,8 @@ class RouteDetailScreen extends StatelessWidget {
             children: [
               _Header(
                 onBack: () => Navigator.pop(context),
+                onRegenerate: () => controller.createRoute(),
+                onMap: () => _openFirstStop(context, route),
                 onSave: () async {
                   await controller.saveCurrentRoute();
                   if (!context.mounted) return;
@@ -112,12 +115,12 @@ class RouteDetailScreen extends StatelessWidget {
         minimum: const EdgeInsets.fromLTRB(20, 12, 20, 20),
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(8),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x77F97316),
-                blurRadius: 26,
-                offset: Offset(0, 10),
+                color: Color(0x55FF6B35),
+                blurRadius: 24,
+                offset: Offset(0, 9),
               ),
             ],
           ),
@@ -132,26 +135,39 @@ class RouteDetailScreen extends StatelessWidget {
               height: 56,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [AppTheme.coral, AppTheme.coralGlow, AppTheme.rose],
+                  colors: [AppTheme.coral, AppTheme.rose],
                 ),
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(8),
               ),
-              child: const Center(child: Text('START THIS ROUTTE')),
+              child: const Center(child: Text('Start this ROUTTE')),
             ),
           ),
         ),
       ),
     );
   }
+
+  Future<void> _openFirstStop(BuildContext context, GeneratedRoute route) async {
+    final opened = await GoogleMapsLauncher.openStop(route.stops.first, route.city);
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open Google Maps')),
+      );
+    }
+  }
 }
 
 class _Header extends StatelessWidget {
   const _Header({
     required this.onBack,
+    required this.onRegenerate,
+    required this.onMap,
     required this.onSave,
   });
 
   final VoidCallback onBack;
+  final VoidCallback onRegenerate;
+  final VoidCallback onMap;
   final VoidCallback onSave;
 
   @override
@@ -179,14 +195,14 @@ class _Header extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               color: AppTheme.surface.withValues(alpha: .72),
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(8),
               border: Border.all(color: AppTheme.line),
             ),
             child: Row(
               children: [
                 IconButton(
                   tooltip: 'Regenerate',
-                  onPressed: () {},
+                  onPressed: onRegenerate,
                   icon: const Icon(Icons.refresh, size: 18),
                 ),
                 IconButton(
@@ -196,7 +212,7 @@ class _Header extends StatelessWidget {
                 ),
                 IconButton(
                   tooltip: 'Map',
-                  onPressed: () {},
+                  onPressed: onMap,
                   icon: const Icon(Icons.map_outlined, size: 18),
                 ),
               ],
@@ -230,7 +246,7 @@ class _Hero extends StatelessWidget {
       height: heroHeight,
       margin: const EdgeInsets.fromLTRB(20, 14, 20, 0),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(10),
         boxShadow: const [
           BoxShadow(
             color: Color(0xCC000000),
@@ -354,7 +370,7 @@ class _HeroChip extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppTheme.surface.withValues(alpha: .72),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.line.withValues(alpha: .65)),
         boxShadow: const [
           BoxShadow(
@@ -427,7 +443,7 @@ class _StoryBand extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppTheme.surface2,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.line.withValues(alpha: .75)),
       ),
       child: Column(
@@ -477,7 +493,7 @@ class _PathChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: AppTheme.surface2,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.line),
       ),
       child: Text(
@@ -524,7 +540,7 @@ class _RouteStopTile extends StatelessWidget {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: isHero ? AppTheme.coral : AppTheme.surface2,
-                    shape: BoxShape.circle,
+                    borderRadius: BorderRadius.circular(8),
                     border: Border.all(
                       color: isHero ? AppTheme.coral : AppTheme.line,
                     ),
@@ -569,7 +585,7 @@ class _RouteStopTile extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 112),
               decoration: BoxDecoration(
                 color: AppTheme.surface,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(8),
                 border: Border.all(
                   color: isHero ? AppTheme.coral : AppTheme.line,
                   width: isHero ? 1.4 : 1,
@@ -611,7 +627,7 @@ class _RouteStopTile extends StatelessWidget {
                                   ),
                                   decoration: BoxDecoration(
                                     color: AppTheme.coral,
-                                    borderRadius: BorderRadius.circular(20),
+                                    borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: const Text(
                                     'Signature',
@@ -741,7 +757,7 @@ class _TypeBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
         color: AppTheme.coralSoft,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.coral.withValues(alpha: .3)),
       ),
       child: Text(

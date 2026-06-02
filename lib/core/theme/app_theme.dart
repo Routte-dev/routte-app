@@ -2,19 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
-  static const ink = Color(0xFFF2F5F7);
-  static const muted = Color(0xFF858C98);
-  static const canvas = Color(0xFF07090F);
-  static const surface = Color(0xFF10131B);
-  static const surface2 = Color(0xFF151923);
-  static const coral = Color(0xFFF97316);
-  static const coralGlow = Color(0xFFFF9445);
-  static const rose = Color(0xFFFF5E7E);
-  static const aqua = Color(0xFF23CFA4);
-  static const coralSoft = Color(0xFF321B10);
-  static const sage = Color(0xFF23CFA4);
-  static const sand = Color(0xFF151923);
-  static const line = Color(0xFF202734);
+  static const ink = Color(0xFFF7F3EA);
+  static const muted = Color(0xFF9AA0A6);
+  static const canvas = Color(0xFF080A0D);
+  static const surface = Color(0xFF111419);
+  static const surface2 = Color(0xFF181C22);
+  static const surface3 = Color(0xFF222832);
+  static const coral = Color(0xFFFF6B35);
+  static const coralGlow = Color(0xFFFFA15C);
+  static const rose = Color(0xFFE85D75);
+  static const aqua = Color(0xFF40D6B3);
+  static const coralSoft = Color(0xFF291812);
+  static const sage = Color(0xFF40D6B3);
+  static const sand = Color(0xFFF0D9A6);
+  static const line = Color(0xFF2A3038);
 
   static ThemeData light() {
     final colorScheme = ColorScheme.fromSeed(
@@ -32,11 +33,23 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: canvas,
+      appBarTheme: AppBarTheme(
+        elevation: 0,
+        backgroundColor: canvas,
+        surfaceTintColor: Colors.transparent,
+        foregroundColor: ink,
+        titleTextStyle: display.titleMedium?.copyWith(
+          color: ink,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0,
+        ),
+      ),
+      dividerTheme: const DividerThemeData(color: line, thickness: 1),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: surface2,
         contentTextStyle: body.bodyMedium?.copyWith(color: ink),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
       textTheme: body.copyWith(
         displaySmall: display.displaySmall?.copyWith(
@@ -71,7 +84,7 @@ class AppTheme {
         elevation: 0,
         color: surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(8),
           side: const BorderSide(color: line),
         ),
       ),
@@ -83,7 +96,7 @@ class AppTheme {
           color: ink,
           fontWeight: FontWeight.w700,
         ),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
       searchBarTheme: SearchBarThemeData(
         backgroundColor: const WidgetStatePropertyAll(surface),
@@ -91,7 +104,7 @@ class AppTheme {
         side: const WidgetStatePropertyAll(BorderSide(color: line)),
         elevation: const WidgetStatePropertyAll(0),
         shape: WidgetStatePropertyAll(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -99,7 +112,7 @@ class AppTheme {
           backgroundColor: coral,
           foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(54),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           textStyle: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),
@@ -108,7 +121,7 @@ class AppTheme {
           foregroundColor: ink,
           minimumSize: const Size.fromHeight(50),
           side: const BorderSide(color: line),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           textStyle: const TextStyle(fontWeight: FontWeight.w800),
         ),
       ),

@@ -30,8 +30,8 @@ class RouteStopCard extends StatelessWidget {
           children: [
             Image.asset(
               AssetResolver.forStop(stop),
-              width: compact ? 82 : 104,
-              height: compact ? 96 : 124,
+              width: compact ? 86 : 108,
+              height: compact ? 104 : 128,
               fit: BoxFit.cover,
             ),
             Expanded(
@@ -107,7 +107,7 @@ class _MetaChip extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: AppTheme.coralSoft,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppTheme.coral.withValues(alpha: .25)),
       ),
       child: Padding(

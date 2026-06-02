@@ -45,7 +45,7 @@ class _AuthScreenState extends State<AuthScreen> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(28, 36, 28, 28),
+              padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
               child: Column(
                 children: [
                   Text(
@@ -63,7 +63,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.displaySmall?.copyWith(
                           color: Colors.white,
-                          fontSize: 42,
+                          fontSize: 38,
                         ),
                   ),
                   const SizedBox(height: 12),
@@ -75,7 +75,11 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                   ),
                   const SizedBox(height: 26),
-                  if (_showForm) _EmailForm(auth: auth) else _SocialPanel(auth: auth),
+                  _AuthPanel(
+                    child: _showForm
+                        ? _EmailForm(auth: auth)
+                        : _SocialPanel(auth: auth),
+                  ),
                   const SizedBox(height: 12),
                   TextButton(
                     onPressed: auth.busy
@@ -165,6 +169,26 @@ class _EmailForm extends StatelessWidget {
   }
 }
 
+class _AuthPanel extends StatelessWidget {
+  const _AuthPanel({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppTheme.surface.withValues(alpha: .82),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppTheme.line),
+      ),
+      child: child,
+    );
+  }
+}
+
 class _SocialPanel extends StatelessWidget {
   const _SocialPanel({required this.auth});
 
@@ -214,8 +238,16 @@ class _AuthField extends StatelessWidget {
         filled: true,
         fillColor: AppTheme.surface.withValues(alpha: .78),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(8),
           borderSide: const BorderSide(color: AppTheme.line),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: AppTheme.line),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: const BorderSide(color: AppTheme.coral),
         ),
       ),
     );

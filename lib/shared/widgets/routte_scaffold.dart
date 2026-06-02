@@ -25,11 +25,11 @@ class RoutteScaffold extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF0B0E16),
+              Color(0xFF101318),
               AppTheme.canvas,
-              Color(0xFF05070C),
+              Color(0xFF080A0D),
             ],
-            stops: [0, .42, 1],
+            stops: [0, .36, 1],
           ),
         ),
         child: SafeArea(child: child),
@@ -40,27 +40,27 @@ class RoutteScaffold extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: AppTheme.surface.withValues(alpha: .82),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(10),
             border: Border.all(color: AppTheme.line.withValues(alpha: .72)),
             boxShadow: const [
               BoxShadow(
                 color: Color(0xAA000000),
-                blurRadius: 34,
-                offset: Offset(0, 16),
+                blurRadius: 28,
+                offset: Offset(0, 12),
               ),
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(10),
             child: Padding(
-              padding: const EdgeInsets.all(7),
+              padding: const EdgeInsets.all(5),
               child: Row(
                 children: [
                   _NavButton(
                     active: currentIndex == 0,
-                    icon: Icons.auto_awesome_outlined,
-                    activeIcon: Icons.auto_awesome,
-                    label: 'Routte',
+                    icon: Icons.home_outlined,
+                    activeIcon: Icons.home,
+                    label: 'Home',
                     onTap: () => onTabChanged(0),
                   ),
                   _NavButton(
@@ -72,10 +72,17 @@ class RoutteScaffold extends StatelessWidget {
                   ),
                   _NavButton(
                     active: currentIndex == 2,
+                    icon: Icons.route_outlined,
+                    activeIcon: Icons.route,
+                    label: 'Trips',
+                    onTap: () => onTabChanged(2),
+                  ),
+                  _NavButton(
+                    active: currentIndex == 3,
                     icon: Icons.person_outline,
                     activeIcon: Icons.person,
                     label: 'You',
-                    onTap: () => onTabChanged(2),
+                    onTap: () => onTabChanged(3),
                   ),
                 ],
               ),
@@ -111,39 +118,39 @@ class _NavButton extends StatelessWidget {
         decoration: BoxDecoration(
           gradient: active
               ? const LinearGradient(
-                  colors: [AppTheme.coral, AppTheme.coralGlow],
+                  colors: [AppTheme.coral, AppTheme.rose],
                 )
               : null,
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(8),
           boxShadow: active
               ? const [
                   BoxShadow(
-                    color: Color(0x66F97316),
-                    blurRadius: 20,
-                    offset: Offset(0, 8),
+                    color: Color(0x44FF6B35),
+                    blurRadius: 18,
+                    offset: Offset(0, 7),
                   ),
                 ]
               : null,
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(8),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
+            padding: const EdgeInsets.symmetric(vertical: 9),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   active ? activeIcon : icon,
                   color: active ? Colors.white : AppTheme.muted,
-                  size: 22,
+                  size: 21,
                 ),
                 const SizedBox(height: 3),
                 Text(
                   label,
                   style: TextStyle(
                     color: active ? Colors.white : AppTheme.muted,
-                    fontSize: 11,
+                    fontSize: 10,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
@@ -196,7 +203,15 @@ class RoutteHeader extends StatelessWidget {
               ],
             ),
           ),
-          if (action != null) action!,
+          if (action != null)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: AppTheme.surface2,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppTheme.line),
+              ),
+              child: action!,
+            ),
         ],
       ),
     );

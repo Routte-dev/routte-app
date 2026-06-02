@@ -12,6 +12,7 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/route_detail/route_detail_screen.dart';
 import '../features/routes/application/route_controller.dart';
+import '../features/trips/trips_screen.dart';
 import '../shared/widgets/routte_scaffold.dart';
 
 class RoutteApp extends StatelessWidget {
@@ -56,6 +57,7 @@ class _RoutteShellState extends State<RoutteShell> {
   static const _screens = [
     HomeScreen(),
     ExploreScreen(),
+    TripsScreen(),
     ProfileScreen(),
   ];
 
