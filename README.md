@@ -1,6 +1,12 @@
-# Welcome to your Lovable project
+# routte
 
-## Project info
+ROUTTE travel planner project. This repository now includes the original React/Lovable source and a Flutter iOS app implementation.
+
+## Flutter app
+
+See [README_FLUTTER.md](README_FLUTTER.md) for the Flutter structure and run instructions.
+
+## Lovable project info
 
 **URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
 
