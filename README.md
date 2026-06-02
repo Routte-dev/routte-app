@@ -1,79 +1,86 @@
-# routte
+# ROUTTE
 
-ROUTTE travel planner project. This repository now includes the original React/Lovable source and a Flutter iOS app implementation.
+Modern Flutter travel planner for iOS and web. ROUTTE helps users create stylish local routes, preview trip stops, launch maps, manage profile preferences, and sign in with Supabase auth.
 
-## Flutter app
+## Requirements
 
-See [README_FLUTTER.md](README_FLUTTER.md) for the Flutter structure and run instructions.
+- Flutter SDK 3.x
+- Xcode 16.x or newer for iOS
+- CocoaPods
+- A Supabase project with Email, Google, and Apple providers enabled
 
-## Lovable project info
-
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+flutter pub get
+flutter run
 ```
 
-**Edit a file directly in GitHub**
+For iOS simulator:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+flutter devices
+flutter run -d <ios-simulator-id>
+```
 
-**Use GitHub Codespaces**
+Open in Xcode:
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```sh
+open ios/Runner.xcworkspace
+```
 
-## What technologies are used for this project?
+## Auth Setup
 
-This project is built with:
+ROUTTE uses Supabase Auth. Configure these values in Supabase before testing OAuth:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- Site URL: `routte://login-callback`
+- Redirect URL: `routte://login-callback`
+- Enable Email provider
+- Enable Google provider
+- Enable Apple provider for iOS
 
-## How can I deploy this project?
+The iOS project already includes the custom URL scheme `routte` in `ios/Runner/Info.plist`.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Google Maps
 
-## Can I connect a custom domain to my Lovable project?
+The app opens Google Maps with `comgooglemaps://` on iOS when the app is installed, then falls back to the browser. The iOS project already allows querying the Google Maps URL scheme.
 
-Yes, you can!
+## Project Structure
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```text
+lib/
+  app/                 App bootstrap and routing shell
+  core/
+    config/            Supabase and runtime config
+    theme/             Modern ROUTTE design system
+    utils/             Asset and platform helpers
+  features/
+    auth/              Login and OAuth flow
+    onboarding/        First-run experience
+    home/              Main planner dashboard
+    generating/        Route loading experience
+    explore/           Discovery and inspiration
+    route_detail/      Generated route overview
+    active_trip/       Live trip screen
+    profile/           User profile and settings
+    routes/            Route domain data and controller
+  shared/widgets/      Reusable UI components
+assets/images/         Travel imagery
+ios/                   Native iOS runner
+test/                  Flutter widget tests
+web/                   Flutter web shell
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Quality Checks
+
+```sh
+flutter analyze
+flutter test
+flutter build ios --simulator
+```
+
+## Notes
+
+- Native iOS OAuth requires the redirect URL above to be registered in Supabase and provider consoles.
+- Apple Sign In requires a valid Apple Developer configuration when running on a physical device.
+- Google Maps launch behavior depends on whether Google Maps is installed on the device.

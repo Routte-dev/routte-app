@@ -1,1 +1,0 @@
-ALTER TABLE public.pois ADD COLUMN IF NOT EXISTS google_maps_url text;
