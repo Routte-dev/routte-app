@@ -1,0 +1,25 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+*.iml
+.idea/
+.env
+.env.*
+
+# Android / iOS generated artifacts
+android/.gradle/
+android/local.properties
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Pods/
+
+# macOS
+macos/Flutter/ephemeral/
+
+# Existing JavaScript dependencies
+node_modules/

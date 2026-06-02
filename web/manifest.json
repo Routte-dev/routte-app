@@ -1,0 +1,12 @@
+{
+  "name": "ROUTTE",
+  "short_name": "ROUTTE",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFFBF7",
+  "theme_color": "#E85D4F",
+  "description": "AI-assisted travel route planner.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": []
+}
